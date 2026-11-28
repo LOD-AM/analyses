@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use these analyses or their results, please cite them as below."
+message: "If you use these analyses or their results, please cite them as below. Results and run records are licensed under CC BY 4.0, the code under MIT (see LICENSE and LICENSE-results.md)."
 type: software
 title: "LOD-AM analyses"
 abstract: >-
@@ -14,9 +14,7 @@ authors:
     website: "https://lod-am.net/about/"
 repository-code: "https://github.com/LOD-AM/analyses"
 url: "https://lod-am.net/"
-license:
-  - MIT
-  - CC-BY-4.0
+license: CC-BY-4.0   # one licence only: Zenodo cannot read a list; the code is MIT (LICENSE)
 keywords:
   - Linked Open Data
   - archaeometallurgy
