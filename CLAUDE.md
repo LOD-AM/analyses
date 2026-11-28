@@ -39,9 +39,11 @@ with full SPARQL 1.1. R's `rdflib` (Redland) is not used: it cannot run property
 - Data (owner, 2026-11-27): copper-based objects have no copper values (expected); values such as 0.001 wt %
   are real values, not detection limits.
 - Licences (owner, 2026-11-27): MIT for the code, CC BY 4.0 for results and run records. Analyst: the owner's ORCID iD.
-- Releases (owner, planning#54): one GitHub release per published run, from its tag; Zenodo mints a version DOI.
-  The link from run to DOI (an extra file next to the record, `dcterms:isPartOf` or `prov:alternateOf`) comes with
-  the first DOI, together with knowledge-graph's conventions for it.
+- Releases (owner, planning#54): one GitHub release per published run, from its tag; Zenodo mints a version DOI,
+  linked with `scripts/link_archive.R` (`runs/<name>-<uuid>.archive.ttl`, `dcterms:isPartOf`). First: run `6297f675`,
+  release `run-6297f675-…`, DOI `10.5281/zenodo.24636591` (concept `…590`).
+- Zenodo takes its metadata from `CITATION.cff` at the tagged commit. The first release's tag predates the file, so
+  its creators and licence came from the commits (fix on Zenodo by hand); later runs carry `CITATION.cff`.
 
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.
