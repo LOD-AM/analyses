@@ -30,8 +30,12 @@ software, and which results it produced. The model is in
    The record points to the code at the commit the run used, and to the results under the tag
    `run-<uuid>`. Merge pull requests with runs without squashing, so the tagged commit stays in `main`.
 4. **A release** per published run, from its tag `run-<uuid>`: Zenodo archives it and mints a
-   version DOI (LOD-AM/planning#54). The DOI is linked to the run afterwards; the run record itself
-   never changes.
+   version DOI (LOD-AM/planning#54). Then link the run to it; the run record itself never changes:
+   ```bash
+   Rscript scripts/link_archive.R <uuid> <version DOI>   # writes runs/<name>-<uuid>.archive.ttl
+   ```
+   It checks with Zenodo that the DOI is the version DOI of release `run-<uuid>` (not the concept
+   DOI), and links the run's result, code and query files to it with `dcterms:isPartOf`.
 
 Copy `analyses/template/` for a new analysis (the template itself is never run).
 
