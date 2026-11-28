@@ -43,7 +43,10 @@ with full SPARQL 1.1. R's `rdflib` (Redland) is not used: it cannot run property
   linked with `scripts/link_archive.R` (`runs/<name>-<uuid>.archive.ttl`, `dcterms:isPartOf`). First: run `6297f675`,
   release `run-6297f675-…`, DOI `10.5281/zenodo.24636591` (concept `…590`).
 - Zenodo takes its metadata from `CITATION.cff` at the tagged commit. The first release's tag predates the file, so
-  its creators and licence came from the commits (fix on Zenodo by hand); later runs carry `CITATION.cff`.
+  its creators and licence came from the commits (fixed on Zenodo by hand: MIT + CC BY 4.0); later runs carry it.
+- Zenodo pitfalls (knowledge-graph 1.0, planning#54): `CITATION.cff` may name exactly **one** licence (a list fails
+  with "Citation metadata load failed"); to redo a release, delete the tag too, since GitHub ignores the target
+  when a tag of that name exists.
 
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.
