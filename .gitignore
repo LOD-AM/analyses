@@ -3,4 +3,6 @@ data/
 .Rhistory
 .RData
 .Rproj.user/
+# Local setup (README "Setup"): the Python environment and its path for R
+.venv/
 .Renviron

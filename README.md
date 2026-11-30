@@ -52,12 +52,46 @@ history stays private. Real runs happen only here: `run.R` refuses a commit that
 `LOD-AM/analyses`, since the run record's code IRIs would not resolve.
 
 ## Setup
-- R 4.3.3 and the packages in `renv.lock`: `Rscript -e 'renv::restore()'`.
-- `libuv1-dev` (Debian/Ubuntu) for the R package `fs`.
-- Python 3 with rdflib: `pip install --require-hashes -r requirements.txt`. Queries run in Python rdflib
-  (`scripts/sparql.py`), the same engine and version as the knowledge-graph's query tests, so a query
-  behaves here exactly as there (full SPARQL 1.1, property paths included).
-- `project.yml`: the analyst's ORCID iD (the `prov:agent` of every run).
+Once per machine, in a clone of this repository. Tested on Linux; the commands assume a shell.
+
+1. **R 4.3.3**, the version in `renv.lock` and in CI. Another R works too, but `renv` warns and builds
+   packages from source; for runs that match CI exactly, install 4.3.3 next to it, e.g. with
+   [rig](https://github.com/r-lib/rig): `rig add 4.3.3`, then `rig default 4.3.3` (or run `Rscript` of that version).
+2. **System libraries** some packages build against (Debian/Ubuntu):
+   ```bash
+   sudo apt-get install -y libuv1-dev libcurl4-openssl-dev
+   ```
+3. **R packages**, exactly as in `renv.lock`, into the project library (`.Rprofile` activates it; nothing
+   goes into your user library):
+   ```bash
+   Rscript -e 'renv::restore(prompt = FALSE)'
+   ```
+   Without this step every script stops with "there is no package called …".
+4. **Python 3 with rdflib**, pinned with hashes in `requirements.txt`, in a virtual environment. Queries run
+   in Python rdflib (`scripts/sparql.py`), the same engine and version as the knowledge-graph's query tests,
+   so a query behaves here exactly as there (full SPARQL 1.1, property paths included):
+   ```bash
+   python3 -m venv .venv && .venv/bin/pip install --require-hashes -r requirements.txt
+   ```
+   ```bash
+   echo "LODAM_PYTHON=$PWD/.venv/bin/python" > .Renviron
+   ```
+   R reads `.Renviron` in the project folder at start, so `run.R` and the tests use that Python
+   (default: `python3` on the `PATH`). The path must be absolute: the tests run in `tests/testthat/`.
+   `.venv/` and `.Renviron` are not committed.
+5. **`project.yml`**: the analyst's ORCID iD (the `prov:agent` of every run). Already set for the owner.
+6. **Check it**: the unit tests, then a dry run of an analysis (results into a temporary folder, no record):
+   ```bash
+   Rscript tests/testthat.R
+   ```
+   ```bash
+   Rscript run.R arslantepe-royal-tomb-palace-hoard --dry-run
+   ```
+   The dry run downloads the pinned release into `data/` (checked against its manifest) and ends with
+   "dry run: 38 records used".
+
+For `scripts/check_runs.sh` (see Checks) you also need a checkout of LOD-AM/knowledge-graph next to this one,
+with `make install` and `make fetch` run there.
 
 ## Checks
 - `Rscript tests/testthat.R`: unit tests (release check, queries, run records).
