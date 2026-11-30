@@ -12,8 +12,8 @@ PREFIX rdfs:       <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?record ?context ?find ?element ?value ?max ?status WHERE {
   VALUES ?feature {
-    <https://lod-am.net/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d>   # Royal Tomb
-    <https://lod-am.net/id/feature/252b75ad-286f-4a5d-9b39-b340730e0869>   # Palace Hoard
+    <https://w3id.org/lod-am/id/feature/230027af-11bd-4fce-ac4d-39cd542cf78d>   # Royal Tomb
+    <https://w3id.org/lod-am/id/feature/252b75ad-286f-4a5d-9b39-b340730e0869>   # Palace Hoard
   }
   VALUES ?element {                              # ChEBI ids from knowledge-graph tools/chebi.tsv
     <http://purl.obolibrary.org/obo/CHEBI_27563>   # arsenic atom (As)
