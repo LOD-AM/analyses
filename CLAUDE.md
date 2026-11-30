@@ -34,14 +34,16 @@ with full SPARQL 1.1. R's `rdflib` (Redland) is not used: it cannot run property
 
 ## Where to resume (state 2026-11-30)
 - First real analysis: `arslantepe-royal-tomb-palace-hoard` (owner's question, 2026-11-27): As, Sn, Pb, Ag, Sb
-  per context, min/Q1/median/Q3/max/sd; run `6297f675` on release 0.2.1. Its run should replace the all-zero commit in
-  knowledge-graph's example (planning#47 step 2).
+  per context, min/Q1/median/Q3/max/sd; run `de9c9cbc` on release 0.2.2 (2026-11-30, tag `run-de9c9cbc-…`). Its run
+  should replace the all-zero commit in knowledge-graph's example (planning#47 step 2).
 - Data (owner, 2026-11-27): copper-based objects have no copper values (expected); values such as 0.001 wt %
   are real values, not detection limits.
 - Licences (owner, 2026-11-27): MIT for the code, CC BY 4.0 for results and run records. Analyst: the owner's ORCID iD.
 - Releases (owner, planning#54): one GitHub release per published run, from its tag; Zenodo mints a version DOI,
-  linked with `scripts/link_archive.R` (`runs/<name>-<uuid>.archive.ttl`, `dcterms:isPartOf`). First: run `6297f675`,
-  release `run-6297f675-…`, DOI `10.5281/zenodo.24636591` (concept `…590`).
+  linked with `scripts/link_archive.R` (`runs/<name>-<uuid>.archive.ttl`, `dcterms:isPartOf`). The first run,
+  `6297f675` (release 0.2.1, old `lod-am.net/id/` IRIs), was removed from `runs/` on the owner's word (2026-11-30,
+  planning#52): `de9c9cbc` gives the same results on 0.2.2. Its GitHub release, tag and Zenodo record
+  (`10.5281/zenodo.24636591`) are the owner's to keep or remove.
 - Zenodo takes its metadata from `CITATION.cff` at the tagged commit. The first release's tag predates the file, so
   its creators and licence came from the commits (fixed on Zenodo by hand: MIT + CC BY 4.0); later runs carry it.
 - Zenodo pitfalls (knowledge-graph 1.0, planning#54): `CITATION.cff` may name exactly **one** licence (a list fails
@@ -49,8 +51,7 @@ with full SPARQL 1.1. R's `rdflib` (Redland) is not used: it cannot run property
   when a tag of that name exists.
 - Base IRI on w3id.org (planning#53, 2026-11-30): a run is named under its release's `base_iri` (`release.yml`), and
   `check_runs.sh` checks each record against the knowledge-graph commit pinned for its release (`knowledge_graph`;
-  0.2.1: `e5e26ae`, the last before the switch, which rejects nothing of it). Run `6297f675` keeps its
-  `lod-am.net/id/run/…` IRI (never changed). Since 2026-11-30 the pinned release is **0.2.2** (website release with the
+  0.2.1: `e5e26ae`, the last before the switch; no run on it is left). Since 2026-11-30 the pinned release is **0.2.2** (website release with the
   w3id data, DOI `10.5281/zenodo.24697172`, knowledge-graph `f81d744`); 0.2.1 is under `previous:`. The analysis query
   names its contexts by their w3id IRIs and returns the same 190 rows (38 analyses) as on 0.2.1.
 
