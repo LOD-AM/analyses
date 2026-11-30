@@ -14,9 +14,10 @@ test_that("the archive file links results, code and query, not the MaRDI plans, 
                    code = "analyses/template/analysis.R", query = "analyses/template/query.rq",
                    methods = "Q7271028", software = "Q56805")
   dir <- tempfile()
-  write_run_record(analysis, "https://lod-am.net/id/analysis/00000000-0000-4000-8000-000000000001",
+  write_run_record(analysis, "https://w3id.org/lod-am/id/analysis/00000000-0000-4000-8000-000000000001",
     c("results/template/a.csv", "results/template/b.csv"),
-    release = list(version = "0.2.1", doi = "10.5281/zenodo.24469235", manifest_sha256 = strrep("a", 64)),
+    release = list(version = "0.2.1", doi = "10.5281/zenodo.24469235", manifest_sha256 = strrep("a", 64),
+                   base_iri = "https://w3id.org/lod-am/id/"),
     project = list(analyst = list(iri = "https://orcid.org/0000-0002-1825-0097", name = "T"), repository = "https://github.com/LOD-AM/analyses"),
     commit = strrep("1", 40), run_id = id, out_dir = dir)
   out <- write_archive_link(id, "https://doi.org/10.5281/zenodo.2", dir = dir, check = FALSE)

@@ -2,8 +2,8 @@ test_that("a query returns the analysed records as ?record", {
   q <- tempfile(fileext = ".rq")
   writeLines(readLines(file.path(root, "analyses", "template", "query.rq")), q)
   res <- run_query(fixture, q)
-  expect_setequal(res$record, c("https://lod-am.net/id/analysis/00000000-0000-4000-8000-000000000001",
-                                "https://lod-am.net/id/analysis/00000000-0000-4000-8000-000000000002"))
+  expect_setequal(res$record, c("https://w3id.org/lod-am/id/analysis/00000000-0000-4000-8000-000000000001",
+                                "https://w3id.org/lod-am/id/analysis/00000000-0000-4000-8000-000000000002"))
 })
 
 test_that("a query without ?record is refused", {

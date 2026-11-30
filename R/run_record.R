@@ -3,7 +3,6 @@
 # pinned release; the analyst's association names the code at a commit and the MaRDI
 # methods; each MaRDI software item has an association of its own.
 
-LODAM <- "https://lod-am.net/id/"
 MARDI <- "https://portal.mardi4nfdi.de/entity/"
 
 read_project_config <- function(path = "project.yml") {
@@ -47,12 +46,15 @@ write_run_record <- function(analysis, used_records, results,
                              ended = Sys.time(), out_dir = "runs") {
   used_records <- sort(unique(used_records))
   if (length(used_records) == 0) stop("a run must use at least one record", call. = FALSE)
-  bad <- used_records[!startsWith(used_records, LODAM)]
-  if (length(bad) > 0) stop("not LOD-AM records: ", paste(head(bad, 5), collapse = ", "), call. = FALSE)
+  # The run is named under the base of its release, and so are the records it used (planning#53).
+  base <- release$base_iri
+  if (is.null(base) || !nzchar(base)) stop("the release has no base_iri (release.yml)", call. = FALSE)
+  bad <- used_records[!startsWith(used_records, base)]
+  if (length(bad) > 0) stop("not LOD-AM records of release ", release$version, " (", base, "): ", paste(head(bad, 5), collapse = ", "), call. = FALSE)
   if (length(results) == 0) stop("a run must write at least one result file", call. = FALSE)
   if (length(analysis$software) == 0) stop(analysis$name, ": analysis.yml names no software (MaRDI id of R)", call. = FALSE)
 
-  run <- paste0(LODAM, "run/", tolower(run_id))
+  run <- paste0(base, "run/", tolower(run_id))
   blob <- function(path, ref) paste0(project$repository, "/blob/", ref, "/", path)
   code <- blob(analysis$code, commit)
   query <- blob(analysis$query, commit)
