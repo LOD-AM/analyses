@@ -32,7 +32,7 @@ with full SPARQL 1.1. R's `rdflib` (Redland) is not used: it cannot run property
 - Versions are pinned: R and packages in `renv.lock`, Python rdflib in `requirements.txt` (with hashes), the release
   in `release.yml`.
 
-## Where to resume (state 2026-11-27)
+## Where to resume (state 2026-11-30)
 - First real analysis: `arslantepe-royal-tomb-palace-hoard` (owner's question, 2026-11-27): As, Sn, Pb, Ag, Sb
   per context, min/Q1/median/Q3/max/sd, on release 0.2.1. Its run should replace the all-zero commit in
   knowledge-graph's example (planning#47 step 2).
@@ -47,6 +47,11 @@ with full SPARQL 1.1. R's `rdflib` (Redland) is not used: it cannot run property
 - Zenodo pitfalls (knowledge-graph 1.0, planning#54): `CITATION.cff` may name exactly **one** licence (a list fails
   with "Citation metadata load failed"); to redo a release, delete the tag too, since GitHub ignores the target
   when a tag of that name exists.
+- Base IRI on w3id.org (planning#53, 2026-11-30): a run is named under its release's `base_iri` (`release.yml`), and
+  `check_runs.sh` checks each record against the knowledge-graph commit pinned for its release (`knowledge_graph`;
+  0.2.1: `e5e26ae`, the last before the switch, which rejects nothing of it). Run `6297f675` keeps its
+  `lod-am.net/id/run/…` IRI (never changed). New runs get w3id IRIs once the owner pins a release with the w3id data
+  (a new website release with a Zenodo DOI; the analysis query then needs the w3id IRIs of its contexts).
 
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.
@@ -61,7 +66,7 @@ LOD-AM = Linked Open Data for Ancient Metallurgy, a one-person research project 
 - `LOD-AM/ontologies`, `vocabularies`, `converter`: **superseded** by knowledge-graph; don't edit.
 
 Rules for every repo:
-- Base IRI `https://lod-am.net/id/`; CIDOC CRM **7.1.3**. Don't restate modelling rules elsewhere; link to knowledge-graph `CONVENTIONS.md`.
+- Base IRI `https://w3id.org/lod-am/id/`; CIDOC CRM **7.1.3**. Don't restate modelling rules elsewhere; link to knowledge-graph `CONVENTIONS.md`.
 - Work on a branch and open a PR to `main`; never push to `main`. Create issues, PRs or comments only when asked.
 - Domain/modelling decisions belong to the owner: raise them as `LOD-AM/planning` issues (label `modelling`) instead of deciding silently.
 - Never commit secrets (passwords, SMTP credentials, `.env`, `shiro.ini`).

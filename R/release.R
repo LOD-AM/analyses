@@ -2,12 +2,29 @@
 # Nothing is read that does not match: a wrong or changed file stops the run.
 
 read_release_config <- function(path = "release.yml") {
+  check_release_entry(read_yaml_utf8(path))
+}
+
+# Every release the run records in runs/ may name: the pinned one first, then `previous:`.
+read_release_configs <- function(path = "release.yml") {
   cfg <- read_yaml_utf8(path)
-  for (key in c("version", "doi", "manifest_sha256", "source")) {
+  all <- c(list(cfg), cfg$previous %||% list())
+  all <- lapply(all, function(e) check_release_entry(e[setdiff(names(e), "previous")]))
+  dois <- vapply(all, `[[`, character(1), "doi")
+  if (anyDuplicated(dois)) stop("release.yml: a release DOI is listed twice", call. = FALSE)
+  all
+}
+
+check_release_entry <- function(cfg) {
+  for (key in c("version", "doi", "manifest_sha256", "source", "base_iri", "knowledge_graph")) {
     if (is.null(cfg[[key]]) || !nzchar(cfg[[key]])) stop("release.yml: `", key, "` is missing", call. = FALSE)
   }
   if (!grepl("^10[.]5281/zenodo[.][0-9]+$", cfg$doi)) stop("release.yml: `doi` must be a Zenodo version DOI (10.5281/zenodo.<n>)", call. = FALSE)
   if (!grepl("^[0-9a-f]{64}$", cfg$manifest_sha256)) stop("release.yml: `manifest_sha256` must be 64 hex characters", call. = FALSE)
+  if (!cfg$base_iri %in% c("https://w3id.org/lod-am/id/", "https://lod-am.net/id/")) {
+    stop("release.yml: `base_iri` must be https://w3id.org/lod-am/id/ (or https://lod-am.net/id/ for releases before the w3id switch)", call. = FALSE)
+  }
+  if (!grepl("^[0-9a-f]{40}$", cfg$knowledge_graph)) stop("release.yml: `knowledge_graph` must be a full commit (40 hex characters)", call. = FALSE)
   cfg
 }
 

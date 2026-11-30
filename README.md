@@ -10,7 +10,11 @@ software, and which results it produced. The model is in
 ## How a run works
 1. **The release is pinned** in `release.yml`: the version DOI of the website release on Zenodo and
    the sha256 of its manifest. The files are downloaded once into `data/` (not committed) and checked
-   against the manifest on every run; a mismatch stops the run.
+   against the manifest on every run; a mismatch stops the run. It also names the release's
+   `base_iri` (the IRIs its records carry; a run on it is named under the same base:
+   `https://w3id.org/lod-am/id/run/<uuid>`, or `https://lod-am.net/id/run/<uuid>` for releases before the
+   w3id switch, LOD-AM/planning#53) and `knowledge_graph`, the knowledge-graph commit whose rules apply to
+   the release and its runs. When the release changes, the old block moves to `previous:` in the same file.
 2. **An analysis** is a folder `analyses/<name>/`:
    - `analysis.yml`: label, description, the MaRDI methods it uses and the software (MaRDI ids)
    - `query.rq`: SPARQL 1.1 on the release; returns the analysed records as `?record`
@@ -58,8 +62,11 @@ history stays private. Real runs happen only here: `run.R` refuses a commit that
 ## Checks
 - `Rscript tests/testthat.R`: unit tests (release check, queries, run records).
 - `scripts/check_runs.sh <knowledge-graph checkout>`: every run record in `runs/` against the
-  knowledge-graph's term checks and SHACL shapes, together with the pinned release and the
-  knowledge-graph vocabularies, so an analysed record that is not in the release is rejected.
+  knowledge-graph's term checks and SHACL shapes, together with the release it names and the
+  knowledge-graph vocabularies, so an analysed record that is not in the release is rejected. Each
+  record is checked with the knowledge-graph commit pinned for its release (`knowledge_graph` in
+  `release.yml`, checked out next to the given checkout as a git worktree): a published run stays valid
+  when the rules move on.
 - CI (`.github/workflows/check.yml`) runs both, plus an end-to-end run of the template on the
   release (never committed).
 
