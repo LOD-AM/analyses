@@ -35,7 +35,8 @@ with full SPARQL 1.1. R's `rdflib` (Redland) is not used: it cannot run property
 ## Where to resume (state 2026-11-30)
 - First real analysis: `arslantepe-royal-tomb-palace-hoard` (owner's question, 2026-11-27): As, Sn, Pb, Ag, Sb
   per context, min/Q1/median/Q3/max/sd; run `de9c9cbc` on release 0.2.2 (2026-11-30, tag `run-de9c9cbc-…`). Its run
-  should replace the all-zero commit in knowledge-graph's example (planning#47 step 2).
+  should replace the all-zero commit in knowledge-graph's example (planning#47 step 2). Release `run-de9c9cbc-…`, Zenodo
+  version DOI `10.5281/zenodo.24698189` (2026-11-30), linked in `runs/…de9c9cbc….archive.ttl`.
 - Data (owner, 2026-11-27): copper-based objects have no copper values (expected); values such as 0.001 wt %
   are real values, not detection limits.
 - Licences (owner, 2026-11-27): MIT for the code, CC BY 4.0 for results and run records. Analyst: the owner's ORCID iD.
