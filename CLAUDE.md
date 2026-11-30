@@ -34,7 +34,7 @@ with full SPARQL 1.1. R's `rdflib` (Redland) is not used: it cannot run property
 
 ## Where to resume (state 2026-11-30)
 - First real analysis: `arslantepe-royal-tomb-palace-hoard` (owner's question, 2026-11-27): As, Sn, Pb, Ag, Sb
-  per context, min/Q1/median/Q3/max/sd, on release 0.2.1. Its run should replace the all-zero commit in
+  per context, min/Q1/median/Q3/max/sd; run `6297f675` on release 0.2.1. Its run should replace the all-zero commit in
   knowledge-graph's example (planning#47 step 2).
 - Data (owner, 2026-11-27): copper-based objects have no copper values (expected); values such as 0.001 wt %
   are real values, not detection limits.
@@ -50,8 +50,9 @@ with full SPARQL 1.1. R's `rdflib` (Redland) is not used: it cannot run property
 - Base IRI on w3id.org (planning#53, 2026-11-30): a run is named under its release's `base_iri` (`release.yml`), and
   `check_runs.sh` checks each record against the knowledge-graph commit pinned for its release (`knowledge_graph`;
   0.2.1: `e5e26ae`, the last before the switch, which rejects nothing of it). Run `6297f675` keeps its
-  `lod-am.net/id/run/…` IRI (never changed). New runs get w3id IRIs once the owner pins a release with the w3id data
-  (a new website release with a Zenodo DOI; the analysis query then needs the w3id IRIs of its contexts).
+  `lod-am.net/id/run/…` IRI (never changed). Since 2026-11-30 the pinned release is **0.2.2** (website release with the
+  w3id data, DOI `10.5281/zenodo.24697172`, knowledge-graph `f81d744`); 0.2.1 is under `previous:`. The analysis query
+  names its contexts by their w3id IRIs and returns the same 190 rows (38 analyses) as on 0.2.1.
 
 ## LOD-AM project (shared block: keep identical in every repo)
 Source of truth: knowledge-graph `CLAUDE.md`. Edit it there first, then copy it unchanged; CI (`scripts/check_shared_block.sh`) fails on drift.

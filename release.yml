@@ -3,16 +3,22 @@
 # sha256 of its manifest. `source` serves the same files as that Zenodo deposit (the
 # website repository at the release tag); every file is checked against the manifest.
 # Changing the release is a decision: runs made on another release stay as they are.
-version: "0.2.1"
-doi: "10.5281/zenodo.24469235"
-manifest_sha256: "7e6fde30b95209428b92094ecaa961c0c75f1c2ab689a99dbea0e168167956d2"
-source: "https://raw.githubusercontent.com/LOD-AM/website/0.2.1/data"
+version: "0.2.2"
+doi: "10.5281/zenodo.24697172"
+manifest_sha256: "ddcad0360fe93829b4333704d426ba4ee8df6f053b2c4094be505f0bcb0d158f"
+source: "https://raw.githubusercontent.com/LOD-AM/website/0.2.2/data"
 # The base of the IRIs this release's records carry; a run on it names itself under the same base,
-# so its record and the records it used belong together (LOD-AM/planning#53: w3id.org from the
-# releases after 0.2.1, lod-am.net/id/ before).
-base_iri: "https://lod-am.net/id/"
+# so its record and the records it used belong together (LOD-AM/planning#53: w3id.org from 0.2.2,
+# lod-am.net/id/ before).
+base_iri: "https://w3id.org/lod-am/id/"
 # The knowledge-graph commit whose rules apply to this release's data and its run records
-# (scripts/check_runs.sh). e5e26ae: the last one before the w3id switch, with the rules for runs.
-knowledge_graph: "e5e26ae18e12fd32b36f6f1c517f6b9d408cb0c3"
-# When the release changes, move this block to `previous:` (a list of blocks with the same keys),
-# so the runs made on it are still checked against their own release and rules.
+# (scripts/check_runs.sh). f81d744: knowledge-graph main on 2026-11-30, after the w3id switch.
+knowledge_graph: "f81d74419c0300af675778f9c63d7f2a4af161cc"
+# Releases runs were made on before; their records are still checked against their own release and rules.
+previous:
+  - version: "0.2.1"
+    doi: "10.5281/zenodo.24469235"
+    manifest_sha256: "7e6fde30b95209428b92094ecaa961c0c75f1c2ab689a99dbea0e168167956d2"
+    source: "https://raw.githubusercontent.com/LOD-AM/website/0.2.1/data"
+    base_iri: "https://lod-am.net/id/"            # before the w3id switch
+    knowledge_graph: "e5e26ae18e12fd32b36f6f1c517f6b9d408cb0c3"   # the last commit before the switch, with the rules for runs
